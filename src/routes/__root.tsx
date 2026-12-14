@@ -78,11 +78,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Innovate Quest — Remodelações na Grande Lisboa" },
+      { title: "Remodelações em Sintra e Grande Lisboa | Innovate Quest" },
       {
         name: "description",
         content:
-          "Innovate Quest Lda — remodelações de cozinhas, WCs e habitações na Grande Lisboa. 10+ anos de experiência, orçamentos em 48h.",
+          "Remodelações completas de apartamentos e moradias, cozinhas e casas de banho em Sintra e Grande Lisboa. Mais de 10 anos de experiência e orçamentos em 48h.",
       },
     ],
     links: [

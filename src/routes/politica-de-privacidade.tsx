@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { COMPANY, EMAIL, PHONE_NUMBER } from "@/lib/contact";
 
-const SITE_URL = "https://innovatequest.pt/politica-de-privacidade";
+const SITE_URL = "https://www.innovatequest.pt/politica-de-privacidade";
 const LAST_UPDATE = "12 de novembro de 2026";
 
 export const Route = createFileRoute("/politica-de-privacidade")({

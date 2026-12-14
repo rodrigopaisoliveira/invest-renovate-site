@@ -13,23 +13,23 @@ import { FloatingWhatsApp } from "@/components/site/FloatingWhatsApp";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Innovate Quest — Remodelações na Grande Lisboa" },
+      { title: "Remodelações em Sintra e Grande Lisboa | Innovate Quest" },
       {
         name: "description",
         content:
-          "Innovate Quest Lda — remodelações de cozinhas, WCs e habitações completas na Grande Lisboa. Orçamentos em 48h, garantia e durabilidade.",
+          "Remodelações completas de apartamentos e moradias, cozinhas e casas de banho em Sintra e Grande Lisboa. Mais de 10 anos de experiência e orçamentos em 48h.",
       },
-      { property: "og:title", content: "Innovate Quest — Remodelações" },
+      { property: "og:title", content: "Remodelações em Sintra e Grande Lisboa | Innovate Quest" },
       {
         property: "og:description",
         content:
-          "Construímos conforto. Remodelamos com inovação. 10+ anos de experiência na Grande Lisboa.",
+          "Remodelações completas de apartamentos e moradias, cozinhas e casas de banho em Sintra e Grande Lisboa. Mais de 10 anos de experiência e orçamentos em 48h.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://innovatequest.pt/" },
+      { property: "og:url", content: "https://www.innovatequest.pt/" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://innovatequest.pt/" }],
+    links: [{ rel: "canonical", href: "https://www.innovatequest.pt/" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -37,10 +37,10 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "HomeAndConstructionBusiness",
           name: "Innovate Quest Lda",
-          url: "https://innovatequest.pt/",
+          url: "https://www.innovatequest.pt/",
           telephone: ["+351924240781", "+351918181582"],
           email: "innovatequestlda@gmail.com",
-          areaServed: "Grande Lisboa, Portugal",
+          areaServed: "Sintra e Grande Lisboa, Portugal",
           sameAs: ["https://www.instagram.com/innovate_quest/"],
         }),
       },
