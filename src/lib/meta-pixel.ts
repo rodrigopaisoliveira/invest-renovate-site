@@ -2,7 +2,7 @@
 //
 // Para ativar: cole abaixo o ID do Pixel (Gestor de Eventos da Meta → Origens de dados → Pixel).
 // Enquanto estiver vazio, o site não carrega o Pixel e não mostra o banner de cookies.
-export const META_PIXEL_ID = "";
+export const META_PIXEL_ID = "1355486482668075";
 
 export const CONSENT_KEY = "iq-cookie-consent";
 export const OPEN_PREFERENCES_EVENT = "iq:open-cookie-preferences";
