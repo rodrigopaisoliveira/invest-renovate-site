@@ -2,7 +2,7 @@
 //
 // Para ativar: cole abaixo o ID de medição do GA4 (começa por "G-", em Admin → Fluxos de dados).
 // Enquanto estiver vazio, o site não carrega o Google Analytics.
-export const GA4_MEASUREMENT_ID = "";
+export const GA4_MEASUREMENT_ID = "G-P8WTLLWQ74";
 
 declare global {
   interface Window {
