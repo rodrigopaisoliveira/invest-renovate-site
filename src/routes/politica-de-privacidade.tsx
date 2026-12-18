@@ -3,7 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import { COMPANY, EMAIL, PHONE_NUMBER } from "@/lib/contact";
 
 const SITE_URL = "https://www.innovatequest.pt/politica-de-privacidade";
-const LAST_UPDATE = "12 de novembro de 2026";
+const LAST_UPDATE = "18 de dezembro de 2026";
 
 export const Route = createFileRoute("/politica-de-privacidade")({
   head: () => ({
@@ -115,7 +115,7 @@ function PrivacyPolicy() {
         <Section title="4. Com quem partilhamos os dados">
           <p>
             Os dados não são partilhados com terceiros, exceto prestadores de serviços necessários
-            ao funcionamento da comunicação e do site (por exemplo, WhatsApp/Meta, o seu fornecedor
+            ao funcionamento da comunicação e do site (por exemplo, WhatsApp/Meta, Google, o seu fornecedor
             de email e a plataforma de alojamento do site) ou quando a lei o exigir. Alguns destes
             prestadores podem tratar dados fora do Espaço Económico Europeu, ao abrigo das garantias
             legais aplicáveis.
@@ -131,10 +131,26 @@ function PrivacyPolicy() {
           </p>
         </Section>
 
-        <Section title="6. Cookies, Meta Pixel e publicidade online">
+        <Section title="6. Cookies, estatísticas e publicidade online">
           <p>
             O site funciona com cookies ou armazenamento técnico estritamente necessários, que não
             exigem consentimento.
+          </p>
+          <p>
+            Para perceber como o site é utilizado, pode vir a ser usado o{" "}
+            <strong>Google Analytics 4</strong>, um serviço da Google Ireland Limited que recolhe
+            dados estatísticos sobre a navegação (por exemplo, páginas visitadas, origem do acesso,
+            tipo de dispositivo e cliques nos botões de contacto e no pedido de orçamento), através
+            de cookies e identificadores semelhantes. Mais informação na{" "}
+            <a
+              className="text-primary underline"
+              href="https://policies.google.com/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              política de privacidade da Google
+            </a>
+            .
           </p>
           <p>
             A {COMPANY.name} divulga os seus serviços através de anúncios nas plataformas da Meta
@@ -146,10 +162,11 @@ function PrivacyPolicy() {
             mais relevantes.
           </p>
           <p>
-            O Meta Pixel e quaisquer outros cookies de medição ou publicidade só são ativados com o
-            seu consentimento prévio, que pode dar, recusar ou retirar em qualquer momento. A Meta é
-            responsável pelo tratamento dos dados que recolhe através destes cookies, nos termos da
-            sua própria política:{" "}
+            O Google Analytics, o Meta Pixel e quaisquer outros cookies de medição ou publicidade
+            só são ativados com o seu consentimento prévio, que pode dar, recusar ou retirar em
+            qualquer momento (através de "Preferências de cookies", no rodapé do site). A Google e a
+            Meta são responsáveis pelo tratamento dos dados que recolhem através destes cookies,
+            nos termos das suas próprias políticas (Meta:{" "}
             <a
               className="text-primary underline"
               href="https://www.facebook.com/privacy/policy/"
@@ -158,8 +175,8 @@ function PrivacyPolicy() {
             >
               facebook.com/privacy/policy
             </a>
-            . Pode também gerir as preferências de anúncios nas definições da sua conta Facebook ou
-            Instagram.
+            ). Pode também gerir as preferências de anúncios nas definições da sua conta Facebook,
+            Instagram ou Google.
           </p>
           <p>
             O site contém ainda ligações para serviços de terceiros (WhatsApp e Instagram), que têm

@@ -3,35 +3,45 @@ import { Link } from "@tanstack/react-router";
 import {
   META_PIXEL_ID,
   OPEN_PREFERENCES_EVENT,
-  loadMetaPixel,
   readConsent,
   saveConsent,
-  trackEvent,
   type Consent,
 } from "@/lib/meta-pixel";
+import { GA4_MEASUREMENT_ID } from "@/lib/google-analytics";
+import {
+  TRACKING_CONFIGURED,
+  clearTrackingCookies,
+  eventForHref,
+  loadTracking,
+  trackSiteEvent,
+} from "@/lib/tracking";
 
 /**
- * Banner de consentimento para o Meta Pixel. Só aparece se existir um ID de Pixel configurado
- * em src/lib/meta-pixel.ts; sem ID, o site não usa cookies de medição e não mostra nada.
+ * Banner de consentimento para o Google Analytics e o Meta Pixel. Só aparece se existir pelo menos
+ * um ID configurado (src/lib/google-analytics.ts ou src/lib/meta-pixel.ts); sem IDs, o site não
+ * usa cookies de medição e não mostra nada.
  */
 export function CookieConsent() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    if (!META_PIXEL_ID) return;
+    if (!TRACKING_CONFIGURED) return;
 
     const consent = readConsent();
-    if (consent === "granted") loadMetaPixel();
+    if (consent === "granted") loadTracking();
     if (consent === null) setOpen(true);
 
     const reopen = () => setOpen(true);
     window.addEventListener(OPEN_PREFERENCES_EVENT, reopen);
 
-    // Mede cliques nos botões de contacto (WhatsApp, telefone, email).
+    // Mede cliques simples nos meios de contacto (WhatsApp, telefone, email). Os links criados
+    // por código (como o email do formulário) levam data-track-ignore e não contam aqui, para
+    // não duplicar o pedido de orçamento.
     const onClick = (e: MouseEvent) => {
       const a = (e.target as HTMLElement | null)?.closest?.("a");
-      const href = a?.getAttribute("href") ?? "";
-      if (/^(https:\/\/wa\.me\/|tel:|mailto:)/.test(href)) trackEvent("Contact");
+      if (!a || a.dataset.trackIgnore) return;
+      const event = eventForHref(a.getAttribute("href") ?? "");
+      if (event) trackSiteEvent(event);
     };
     document.addEventListener("click", onClick);
 
@@ -41,14 +51,28 @@ export function CookieConsent() {
     };
   }, []);
 
-  if (!META_PIXEL_ID || !open) return null;
+  if (!TRACKING_CONFIGURED || !open) return null;
 
   const choose = (value: Consent) => {
     saveConsent(value);
     setOpen(false);
-    if (value === "granted") loadMetaPixel();
-    else if (window.fbq) window.location.reload(); // desativa um Pixel já carregado
+    if (value === "granted") {
+      loadTracking();
+    } else {
+      clearTrackingCookies();
+      if (window.fbq || window.gtag) window.location.reload(); // desativa o que já estava carregado
+    }
   };
+
+  const tools = [GA4_MEASUREMENT_ID && "Google Analytics", META_PIXEL_ID && "Meta Pixel"]
+    .filter(Boolean)
+    .join(" e ");
+  const purpose =
+    META_PIXEL_ID && GA4_MEASUREMENT_ID
+      ? "perceber como o site é utilizado e o desempenho dos nossos anúncios no Facebook e Instagram"
+      : META_PIXEL_ID
+        ? "perceber o desempenho dos nossos anúncios no Facebook e Instagram"
+        : "perceber como o site é utilizado";
 
   return (
     <div
@@ -57,8 +81,8 @@ export function CookieConsent() {
       className="fixed inset-x-4 bottom-4 z-[60] mx-auto max-w-xl rounded-xl border border-border bg-background p-5 shadow-xl"
     >
       <p className="text-sm leading-relaxed text-muted-foreground">
-        Usamos o Meta Pixel (cookies de medição e publicidade) para perceber o desempenho dos nossos
-        anúncios no Facebook e Instagram. Só o ativamos se aceitar. Saiba mais na{" "}
+        Usamos cookies de medição ({tools}) para {purpose}. Só os ativamos se aceitar. Saiba mais
+        na{" "}
         <Link to="/politica-de-privacidade" className="text-primary underline">
           Política de Privacidade
         </Link>

@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { Mail, Send } from "lucide-react";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { EMAIL, whatsappUrl } from "@/lib/contact";
-import { trackEvent } from "@/lib/meta-pixel";
+import { trackSiteEvent } from "@/lib/tracking";
 import {
   Select,
   SelectContent,
@@ -58,6 +58,7 @@ function openMailto(url: string) {
   const a = document.createElement("a");
   a.href = url;
   a.rel = "noopener noreferrer";
+  a.dataset.trackIgnore = "true"; // o pedido já é contado como lead; não contar também como clique
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -77,7 +78,7 @@ export function QuoteForm() {
       return;
     }
     setErrors({});
-    trackEvent("Lead");
+    trackSiteEvent(channel === "whatsapp" ? "lead_whatsapp" : "lead_email");
 
     if (channel === "whatsapp") {
       window.open(whatsappUrl(buildMessage(parsed.data)), "_blank", "noopener,noreferrer");

@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { META_PIXEL_ID, OPEN_PREFERENCES_EVENT } from "@/lib/meta-pixel";
+import { OPEN_PREFERENCES_EVENT } from "@/lib/meta-pixel";
+import { TRACKING_CONFIGURED } from "@/lib/tracking";
 import { Instagram, Mail, MapPin, Phone } from "lucide-react";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import logoAsset from "@/assets/innovate-quest-logo-white.png.asset.json";
@@ -140,7 +141,7 @@ export function Footer() {
             >
               Política de Privacidade
             </Link>
-            {META_PIXEL_ID && (
+            {TRACKING_CONFIGURED && (
               <button
                 type="button"
                 onClick={() => window.dispatchEvent(new Event(OPEN_PREFERENCES_EVENT))}
