@@ -3,6 +3,7 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { PHONE_NUMBERS, EMAIL, whatsappUrl } from "@/lib/contact";
+import { emailClickFallback } from "@/lib/email-fallback";
 
 export function Contact() {
   return (
@@ -68,6 +69,7 @@ export function Contact() {
 
           <a
             href={`mailto:${EMAIL}`}
+            onClick={emailClickFallback}
             className="group rounded-2xl bg-card p-8 shadow-card transition-transform hover:-translate-y-1"
           >
             <div className="grid h-11 w-11 place-items-center rounded-xl bg-accent text-primary-dark">

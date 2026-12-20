@@ -12,6 +12,7 @@ import {
   PHONE_NUMBER,
   whatsappUrl,
 } from "@/lib/contact";
+import { emailClickFallback } from "@/lib/email-fallback";
 
 export function Footer() {
   return (
@@ -105,6 +106,7 @@ export function Footer() {
               <li>
                 <a
                   href={`mailto:${EMAIL}`}
+            onClick={emailClickFallback}
                   className="group inline-flex items-center gap-2 transition-colors hover:text-primary"
                 >
                   <span className="grid h-8 w-8 place-items-center rounded-lg bg-white/5 transition-colors group-hover:bg-white/10">
